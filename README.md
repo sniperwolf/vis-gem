@@ -1,10 +1,6 @@
-<h1 align="center">
-  <a href="https://rubygems.org/gems/vis-gem">
-    <img src=".github/vis-gem.png" alt="vis-gem — View the Rails integration for vis.js on RubyGems" width="100%">
-  </a>
-</h1>
-
 <div align="center">
+
+# vis-gem
 
 [![Gem version](https://img.shields.io/gem/v/vis-gem.svg)](https://rubygems.org/gems/vis-gem)
 [![CI](https://github.com/sniperwolf/vis-gem/actions/workflows/ci.yml/badge.svg)](https://github.com/sniperwolf/vis-gem/actions/workflows/ci.yml)
@@ -15,6 +11,8 @@ This Rails engine packages **vis.js 4.21.0** for existing applications using
 Sprockets. The [original vis.js repository](https://github.com/visjs/vis) is
 archived. This gem receives limited maintenance for asset integration.
 For new projects, use the [current vis.js packages](#migrating-to-current-visjs-packages).
+
+[![A network graph drawn with vis.js — View vis-gem on RubyGems](.github/vis-gem.png)](https://rubygems.org/gems/vis-gem)
 
 ## Installation with Sprockets
 
