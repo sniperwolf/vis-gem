@@ -1,7 +1,0 @@
-language: ruby
-cache: bundler
-
-rvm:
-  - 2.4.0
-
-script: 'rake install'

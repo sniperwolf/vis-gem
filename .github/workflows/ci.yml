@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - ruby: "3.3"
+            rails: "~> 7.2.0"
+          - ruby: "4.0"
+            rails: "~> 8.1.0"
+    env:
+      RAILTIES_VERSION: ${{ matrix.rails }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rake test
