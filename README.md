@@ -10,19 +10,16 @@ For new projects, use the [current vis.js packages](#migrating-to-current-visjs-
 
 ## Installation with Sprockets
 
-To install the fix directly from the signed GitHub release, add this line
-to your Gemfile and run `bundle install`.
-
-```ruby
-gem "vis-gem", git: "https://github.com/sniperwolf/vis-gem.git", tag: "4.21.0.1"
-```
-
-If [RubyGems](https://rubygems.org/gems/vis-gem/versions) lists 4.21.0.1
-or a newer patch, you can use the registry instead.
+Add [vis-gem from RubyGems](https://rubygems.org/gems/vis-gem/versions/4.21.0.1)
+to your application's Gemfile and run `bundle install`.
 
 ```ruby
 gem "vis-gem", "~> 4.21.0.1"
 ```
+
+This allows patch releases in the 4.21.0 series starting with 4.21.0.1.
+The [signed GitHub release](https://github.com/sniperwolf/vis-gem/releases/tag/4.21.0.1)
+also includes the same `.gem` file.
 
 Include the JavaScript in `app/assets/javascripts/application.js`.
 
@@ -46,17 +43,24 @@ stylesheet bundles. Sprockets expands the directives and exposes the
 
 ### Upgrading from 4.21.0.0
 
-Run `bundle update vis-gem` and rebuild your production assets. Version
-4.21.0.1 corrects the paths to the navigation and manipulation icons.
+Version 4.21.0.1 fixes the [missing navigation and manipulation icons](https://github.com/sniperwolf/vis-gem/issues/2)
+without changing the bundled JavaScript.
+
+1. If your Gemfile pins 4.21.0.0 or uses a Git source, replace that entry
+   with the RubyGems line above and run `bundle install`. If your existing
+   constraint already allows 4.21.0.1, run `bundle update vis-gem`.
+2. Check the resolved version with `bundle info vis-gem` and commit the
+   updated `Gemfile.lock` with your application.
+3. Rebuild your assets with `RAILS_ENV=production bin/rails assets:precompile`
+   and open a graph with `interaction: { navigationButtons: true }`.
+   Check that the navigation icons load and that the zoom buttons work.
+
 With Sprockets 4 and the default `sprockets-rails` CSS URL processor enabled
 (`config.assets.resolve_assets_in_css_urls = true`), the pipeline links the
-icons and fingerprints their URLs. You can remove the old `network/*`
-precompile entry if you added it only for this gem.
-
-To verify the fix, precompile with `RAILS_ENV=production bin/rails assets:precompile`
-and load a graph with `interaction: { navigationButtons: true }`. The navigation
-controls should display icons from the configured asset prefix, such as
-`/assets/network/plus-<digest>.png`.
+icons and fingerprints their URLs, for example `/assets/network/plus-<digest>.png`.
+You can remove the old `network/*` precompile entry if you added it only for
+this gem. If requests still go to `img/network/`, check whether your app
+serves an older copy of the stylesheet.
 
 ## Migrating to current vis.js packages
 
@@ -89,7 +93,7 @@ at a time.
 
 ## Changelog
 
-- **4.21.0.1** fixes [missing Network icons](https://github.com/sniperwolf/vis-gem/issues/2)
+- **[4.21.0.1](https://rubygems.org/gems/vis-gem/versions/4.21.0.1)** fixes [missing Network icons](https://github.com/sniperwolf/vis-gem/issues/2)
   in `vis.css`, `vis.min.css` and `vis-network.min.css`. The JavaScript remains
   at 4.21.0.
 - **4.21.0.0** packages vis.js 4.21.0.
